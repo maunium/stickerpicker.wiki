@@ -48,3 +48,12 @@ To update old packs, you can run `sticker-download-thumbnails path/to/pack.json`
 which will download all the media using your access token and store thumbnails in
 the `thumbnails` directory next to the pack JSON. The thumbnails should then be
 served along with the JSON files (if using GitHub pages, just commit the images).
+
+## Converting packs to MSC2545 format
+A simple jq command can be used to convert a pack into MSC2545 format:
+
+```bash
+cat pack.json | jq '{images: (.stickers | INDEX(.body)), pack: {display_name: .title, usage: ["sticker"]}}'
+```
+
+The resulting object can be sent into a room in an `im.ponies.room_emotes` state event.
